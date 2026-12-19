@@ -1,0 +1,336 @@
+/* fonts */
+@font-face {
+  font-family: 'JetBrains Mono';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('fonts/JetBrainsMono-Regular.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'JetBrains Mono';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url('fonts/JetBrainsMono-Bold.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'JetBrains Mono';
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+  src: url('fonts/JetBrainsMono-Italic.woff2') format('woff2');
+}
+
+/* tokens */
+:root {
+  color-scheme: dark;
+  --bg: #0b0d0c;
+  --text: #c9d1c9;
+  --heading: #f0f3f0;
+  --muted: #6b736b;
+  --subtle: #9aa39a;
+  --accent: #7ee787;
+  --accent-hover: #b6f5bd;
+  --date: #e3b341;
+  --stack: #8fb8ff;
+  --danger: #ff7b72;
+  --surface: #161a17;
+  --border: #2f3630;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --focus-ring: 1px dashed var(--accent);
+  --focus-offset: 3px;
+}
+
+/* base */
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-mono);
+  font-size: 15px;
+  line-height: 1.7;
+}
+
+p {
+  margin: 0;
+}
+
+h1,
+h2,
+h3 {
+  margin: 0;
+  color: var(--heading);
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+code {
+  color: var(--heading);
+}
+
+a {
+  color: var(--accent);
+  transition: color 150ms ease;
+}
+
+a:focus-visible,
+button:focus-visible,
+input:focus-visible {
+  outline: var(--focus-ring);
+  outline-offset: var(--focus-offset);
+}
+
+.prompt {
+  color: var(--accent);
+}
+
+.muted {
+  color: var(--muted);
+}
+
+.date {
+  color: var(--date);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  a:hover {
+    color: var(--accent-hover);
+  }
+}
+
+/* components */
+.d-shell {
+  box-sizing: border-box;
+  max-width: 820px;
+  margin: 0 auto;
+  padding: 56px 24px 80px;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+/* prompt */
+.d-prompt {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.d-prompt-id,
+.d-prompt-sign {
+  color: var(--accent);
+}
+
+.d-prompt-sep {
+  color: var(--muted);
+}
+
+.d-prompt-path {
+  color: var(--stack);
+}
+
+.d-prompt-cmd {
+  color: var(--text);
+}
+
+/* terminal window */
+.d-window {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.d-window-bar {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 8px 16px;
+  border-bottom: 1px solid var(--border);
+}
+
+.d-window-dots {
+  display: flex;
+  gap: 8px;
+}
+
+.d-window-dots i {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--muted);
+}
+
+.d-window-title {
+  color: var(--subtle);
+  font-size: 13px;
+}
+
+.d-window-body {
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.d-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  padding: 16px;
+}
+
+/* buttons */
+.d-btn {
+  display: inline-block;
+  box-sizing: border-box;
+  padding: 4px 16px;
+  background: transparent;
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  font: inherit;
+  text-decoration: none;
+  cursor: pointer;
+  transition:
+    color 150ms var(--ease-out),
+    background-color 150ms var(--ease-out),
+    border-color 150ms var(--ease-out),
+    transform 150ms var(--ease-out);
+}
+
+.d-btn:active {
+  transform: scale(0.97);
+}
+
+.d-btn--primary {
+  color: var(--accent);
+  border-color: var(--accent);
+}
+
+.d-btn--danger {
+  color: var(--danger);
+  border-color: var(--danger);
+}
+
+.d-btn--ghost {
+  color: var(--muted);
+  border-color: transparent;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .d-btn:hover {
+    color: var(--heading);
+    border-color: var(--subtle);
+  }
+
+  .d-btn--primary:hover {
+    color: var(--accent-hover);
+    border-color: var(--accent-hover);
+  }
+
+  .d-btn--danger:hover {
+    color: var(--heading);
+    border-color: var(--danger);
+  }
+
+  .d-btn--ghost:hover {
+    color: var(--text);
+    border-color: transparent;
+  }
+}
+
+/* forms */
+.d-field {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.d-label {
+  color: var(--subtle);
+  font-size: 14px;
+}
+
+.d-input {
+  box-sizing: border-box;
+  width: 100%;
+  padding: 4px 8px;
+  background: var(--surface);
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  font: inherit;
+  transition: border-color 150ms var(--ease-out);
+}
+
+.d-input:focus {
+  border-color: var(--accent);
+}
+
+.d-hint {
+  color: var(--muted);
+  font-size: 13px;
+}
+
+/* notices */
+.d-notice {
+  padding: 8px 16px;
+  background: var(--surface);
+  border-left: 3px solid var(--stack);
+}
+
+.d-notice--info {
+  border-left-color: var(--stack);
+}
+
+.d-notice--error {
+  border-left-color: var(--danger);
+}
+
+.d-notice--success {
+  border-left-color: var(--accent);
+}
+
+/* table */
+.d-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.d-table th,
+.d-table td {
+  padding: 4px 16px 4px 0;
+  text-align: left;
+  border-bottom: 1px solid var(--border);
+}
+
+.d-table th {
+  color: var(--heading);
+  font-weight: 700;
+}
+
+.d-table .d-empty {
+  color: var(--muted);
+  text-align: center;
+  padding: 16px;
+}
+
+@media (max-width: 480px) {
+  .d-shell {
+    padding: 32px 16px 48px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .d-btn,
+  .d-input {
+    transition: none;
+  }
+
+  .d-btn:active {
+    transform: none;
+  }
+}
