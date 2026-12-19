@@ -21,6 +21,13 @@ h3 {
   line-height: 1.2;
 }
 
+code,
+kbd,
+pre,
+samp {
+  font-family: inherit;
+}
+
 code {
   color: var(--heading);
 }

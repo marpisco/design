@@ -170,6 +170,11 @@
 }
 
 /* table */
+.d-table-wrap {
+  max-width: 100%;
+  overflow-x: auto;
+}
+
 .d-table {
   width: 100%;
   border-collapse: collapse;

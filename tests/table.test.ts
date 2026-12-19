@@ -9,6 +9,11 @@ describe("table", () => {
     expect(out).toContain('<th scope="col">&lt;x&gt;</th>');
     expect(out).toContain("<td><b>a</b></td>");
   });
+  test("wrapped in a scroll container, table classes kept", () => {
+    const out = table({ columns: ["a"], rows: [["1"]] });
+    expect(out.startsWith('<div class="d-table-wrap"><table class="d-table">')).toBe(true);
+    expect(out.endsWith("</table></div>")).toBe(true);
+  });
   test("short row padded", () => {
     expect(count(table({ columns: ["a", "b", "c"], rows: [["a"]] }), /<td>/g)).toBe(3);
   });

@@ -1,6 +1,6 @@
 {
   "name": "@marpisco/design",
-  "version": "0.2.1",
+  "version": "0.2.2",
   "description": "Shared terminal-style design for marpisco sites: tokens, base, components, HTML helpers.",
   "type": "module",
   "license": "GPL-3.0-only",

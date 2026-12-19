@@ -19,5 +19,5 @@ export function table(opts: TableOptions): string {
             return `<tr>${cells.map((c) => `<td>${c}</td>`).join("")}</tr>`;
           })
           .join("");
-  return `<table class="d-table"><thead><tr>${head}</tr></thead><tbody>${body}</tbody></table>`;
+  return `<div class="d-table-wrap"><table class="d-table"><thead><tr>${head}</tr></thead><tbody>${body}</tbody></table></div>`;
 }

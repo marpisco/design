@@ -17,7 +17,7 @@ Two ways. Both give the same files.
 **Git dependency (no token):** what the marpisco sites use.
 
 ```
-bun add github:marpisco/design#v0.2.1
+bun add github:marpisco/design#v0.2.2
 ```
 
 **GitHub Packages:** GitHub Packages requires authentication even for public packages. Use a token with `read:packages` (for example in `GITHUB_TOKEN`).
@@ -39,7 +39,7 @@ bun add github:marpisco/design#v0.2.1
 Then:
 
 ```
-bun add @marpisco/design@0.2.1
+bun add @marpisco/design@0.2.2
 ```
 
 ## Helpers

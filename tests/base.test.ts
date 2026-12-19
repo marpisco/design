@@ -8,6 +8,10 @@ describe("base.css", () => {
   for (const sel of ["body", "a:focus-visible", "button:focus-visible", ".prompt", ".muted", ".date"]) {
     test(`contains ${sel}`, () => expect(css).toContain(sel));
   }
+  test("code, kbd, pre and samp use the design font", () => {
+    const m = css.match(/code,\s*kbd,\s*pre,\s*samp\s*{([^}]*)}/);
+    expect(m?.[1]).toMatch(/font-family:\s*inherit/);
+  });
   test("a:hover sits inside the hover media query", () => {
     const m = css.match(/@media \(hover: hover\) and \(pointer: fine\)\s*{([\s\S]*)}\s*$/);
     expect(m?.[1]).toContain("a:hover");

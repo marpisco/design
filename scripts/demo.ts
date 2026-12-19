@@ -21,7 +21,7 @@ const DEMO_STYLE = `<style>
 .demo-swatch{display:flex;flex-direction:column;gap:4px;font-size:13px}
 .demo-chip{height:40px;border:1px solid var(--border)}
 .demo-type p{margin:0}
-.d-table + .d-table{margin-top:24px}
+.d-table-wrap + .d-table-wrap{margin-top:24px}
 .demo-banner{max-width:100%;height:auto;display:block}
 </style>`;
 
@@ -67,7 +67,7 @@ export function renderDemo(): string {
     ),
     block(
       "table",
-      `${table({ columns: ["name", "size", "created"], rows: [["<b>notes.txt</b>", "2 KB", '<span class="date">2026-12-18</span>'], ["image.png", "340 KB", '<span class="date">2026-12-19</span>']] })}${table({ columns: ["name", "size"], rows: [] })}${table({ columns: ["a", "b", "c"], rows: [["short"], ["1", "2", "3", "extra"]] })}`,
+      `${table({ columns: ["name", "size", "created"], rows: [["<b>notes.txt</b>", "2 KB", '<span class="date">2026-12-18</span>'], ["image.png", "340 KB", '<span class="date">2026-12-19</span>']] })}${table({ columns: ["name", "size"], rows: [] })}${table({ columns: ["a", "b", "c"], rows: [["short"], ["1", "2", "3", "extra"]] })}${table({ columns: ["hostname", "role", "address", "last seen", "notes"], rows: [["mpisco-example-host-01", "reverse proxy and certificate manager", "192.168.1.100", "2026-12-19 10:00", "a deliberately wide row to prove scrolling"]] })}`,
     ),
     block("cat card.txt", `<div class="d-card">A card is spacing only: no box, no border, no window chrome.</div>`),
   ].join("");

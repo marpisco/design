@@ -5,7 +5,7 @@ function escapeHtml(text) {
 // package.json
 var package_default = {
   name: "@marpisco/design",
-  version: "0.2.1",
+  version: "0.2.2",
   description: "Shared terminal-style design for marpisco sites: tokens, base, components, HTML helpers.",
   type: "module",
   license: "GPL-3.0-only",
@@ -112,7 +112,7 @@ function table(opts) {
       cells.push("");
     return `<tr>${cells.map((c) => `<td>${c}</td>`).join("")}</tr>`;
   }).join("");
-  return `<table class="d-table"><thead><tr>${head}</tr></thead><tbody>${body}</tbody></table>`;
+  return `<div class="d-table-wrap"><table class="d-table"><thead><tr>${head}</tr></thead><tbody>${body}</tbody></table></div>`;
 }
 // src/banner.ts
 var COLOR = {
