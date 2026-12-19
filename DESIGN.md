@@ -21,7 +21,7 @@ Dark only, terminal look, one font. Source of truth for the tokens is `css/token
 
 ## Typography
 
-JetBrains Mono only, self-hosted (SIL OFL, files in `dist/fonts/`). Base 15 px / 1.7, small text 13-14 px, name 40 px bold. Weights 400 and 700, plus the italic cut.
+JetBrains Mono only, self-hosted Google Fonts build (SIL OFL, files in `dist/fonts/`). Base 15 px / 1.7, small text 13-14 px, name 40 px bold. Weights 400 and 700 (the Google Fonts build; italic is synthesised by the browser).
 
 ## Spacing
 

@@ -21,7 +21,8 @@ describe("dist/design.css", () => {
   });
   test("every url() resolves under dist/", () => {
     const urls = [...css.matchAll(/url\(['"]?([^'")]+)['"]?\)/g)].map((m) => m[1]!);
-    expect(urls.length).toBe(3);
+    expect(urls.length).toBe(12);
+    for (const u of urls) expect(u).not.toMatch(/googleapis|gstatic|^https?:/);
     for (const u of urls) expect(existsSync(resolve("dist", u)), u).toBe(true);
   });
 });

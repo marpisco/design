@@ -17,6 +17,6 @@ describe("DESIGN.md", () => {
 
 describe("README.md", () => {
   test("mentions install string, design:copy, public/_design/ and GPL-3.0", () => {
-    for (const s of ["github:marpisco/design#v0.1.0", "design:copy", "public/_design/", "GPL-3.0"]) expect(readme).toContain(s);
+    for (const s of ["github:marpisco/design#v0.1.1", "design:copy", "public/_design/", "GPL-3.0"]) expect(readme).toContain(s);
   });
 });

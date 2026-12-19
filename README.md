@@ -5,7 +5,7 @@ Shared terminal-style design for marpisco sites: tokens, base rules, components,
 ## Install
 
 ```
-bun add @marpisco/design@github:marpisco/design#v0.1.0
+bun add @marpisco/design@github:marpisco/design#v0.1.1
 ```
 
 ## Helpers
