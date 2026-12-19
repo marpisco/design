@@ -1,4 +1,4 @@
-export type Variant = "primary" | "danger" | "ghost";
+export type Variant = "primary" | "danger" | "ghost" | "link";
 export interface ButtonOptions {
     label: string;
     type?: "button" | "submit";
@@ -23,3 +23,11 @@ export interface FieldOptions {
     hint?: string;
 }
 export declare function field(opts: FieldOptions): string;
+export interface InlineFormOptions {
+    action: string;
+    method?: "post" | "get";
+    /** Trusted HTML, normally a single `button({ variant: "link", type: "submit" })`. */
+    html: string;
+}
+/** A form that flows inline with surrounding text, so a POST action (sign out) sits in a nav line like a link. */
+export declare function inlineForm(opts: InlineFormOptions): string;

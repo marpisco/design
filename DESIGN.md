@@ -58,9 +58,11 @@ Short, lowercase prompt style (`$ whoami`), English, no exclamation marks. Error
 - `section`: a `$ command` line followed by its output, like the website sections.
 - `terminalWindow`: deprecated alias of `section` (no chrome).
 - `button` / `linkButton`: actions (`primary`, `danger`, `ghost`); links for navigation. Ghost is `--subtle` text, underlined, with a `--border` outline (7.5:1 on `--bg`), accent on hover.
+- `button` variant `link`: a real `<button>` styled as an inline text link (no border or padding, `--subtle` and underlined, accent on hover/focus) so it shares the baseline of `<a>` links. Wrap it in `inlineForm` (`.d-inline-form`, `display: inline`, no margins) to submit a POST such as sign out from a nav line.
+- `.d-row`: field and button on one line (flex, `align-items: end`, 8px gap); input and button have the same height.
 - `field`: label, input and optional hint, correctly linked.
-- `notice`: info, success or error message (errors use `role="alert"`).
-- `table`: tabular data with an empty state.
+- `notice`: info, success or error message (errors use `role="alert"`). One line of space below (`1.5em`, none when last), so a following label never touches the accent bar.
+- `table`: tabular data with an empty state. Every `<td>` carries `data-label`; at 600px and below each row stacks into `label: value` lines (labels `--subtle`), so nothing scrolls sideways and action buttons wrap.
 - `bannerSvg`: repo banner as an SVG: flat background, `$ title` and `# description`.
 - `escapeHtml`: escape text for HTML.
 

@@ -5,7 +5,7 @@ function escapeHtml(text) {
 // package.json
 var package_default = {
   name: "@marpisco/design",
-  version: "0.2.2",
+  version: "0.2.3",
   description: "Shared terminal-style design for marpisco sites: tokens, base, components, HTML helpers.",
   type: "module",
   license: "GPL-3.0-only",
@@ -98,6 +98,10 @@ function field(opts) {
   const hint = opts.hint === undefined ? "" : `<p class="d-hint" id="${id}-hint">${escapeHtml(opts.hint)}</p>`;
   return `<div class="d-field"><label class="d-label" for="${id}">${escapeHtml(opts.label)}</label><input class="d-input" id="${id}" name="${escapeHtml(opts.name)}" type="${escapeHtml(opts.type ?? "text")}"${value}${autocomplete}${required}${describedBy}>${hint}</div>`;
 }
+function inlineForm(opts) {
+  const action = SAFE_HREF.test(opts.action) ? opts.action : "#";
+  return `<form class="d-inline-form" action="${escapeHtml(action)}" method="${opts.method ?? "post"}">${opts.html}</form>`;
+}
 // src/notice.ts
 function notice(opts) {
   const role = opts.kind === "error" ? "alert" : "status";
@@ -110,7 +114,8 @@ function table(opts) {
     const cells = [...row];
     while (cells.length < opts.columns.length)
       cells.push("");
-    return `<tr>${cells.map((c) => `<td>${c}</td>`).join("")}</tr>`;
+    const cell = (c, i) => `<td data-label="${escapeHtml(opts.columns[i] ?? "")}">${c}</td>`;
+    return `<tr>${cells.map(cell).join("")}</tr>`;
   }).join("");
   return `<div class="d-table-wrap"><table class="d-table"><thead><tr>${head}</tr></thead><tbody>${body}</tbody></table></div>`;
 }
@@ -141,6 +146,7 @@ export {
   button,
   escapeHtml,
   field,
+  inlineForm,
   linkButton,
   notice,
   page,

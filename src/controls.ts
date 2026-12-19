@@ -1,6 +1,6 @@
 import { escapeHtml } from "./escape";
 
-export type Variant = "primary" | "danger" | "ghost";
+export type Variant = "primary" | "danger" | "ghost" | "link";
 
 const SAFE_HREF = /^(\/|#|\?|\.\/|\.\.\/|https?:\/\/|mailto:)/;
 
@@ -55,4 +55,17 @@ export function field(opts: FieldOptions): string {
   const describedBy = opts.hint === undefined ? "" : ` aria-describedby="${id}-hint"`;
   const hint = opts.hint === undefined ? "" : `<p class="d-hint" id="${id}-hint">${escapeHtml(opts.hint)}</p>`;
   return `<div class="d-field"><label class="d-label" for="${id}">${escapeHtml(opts.label)}</label><input class="d-input" id="${id}" name="${escapeHtml(opts.name)}" type="${escapeHtml(opts.type ?? "text")}"${value}${autocomplete}${required}${describedBy}>${hint}</div>`;
+}
+
+export interface InlineFormOptions {
+  action: string;
+  method?: "post" | "get";
+  /** Trusted HTML, normally a single `button({ variant: "link", type: "submit" })`. */
+  html: string;
+}
+
+/** A form that flows inline with surrounding text, so a POST action (sign out) sits in a nav line like a link. */
+export function inlineForm(opts: InlineFormOptions): string {
+  const action = SAFE_HREF.test(opts.action) ? opts.action : "#";
+  return `<form class="d-inline-form" action="${escapeHtml(action)}" method="${opts.method ?? "post"}">${opts.html}</form>`;
 }

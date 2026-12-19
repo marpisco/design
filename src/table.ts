@@ -16,7 +16,8 @@ export function table(opts: TableOptions): string {
           .map((row) => {
             const cells = [...row];
             while (cells.length < opts.columns.length) cells.push("");
-            return `<tr>${cells.map((c) => `<td>${c}</td>`).join("")}</tr>`;
+            const cell = (c: string, i: number) => `<td data-label="${escapeHtml(opts.columns[i] ?? "")}">${c}</td>`;
+            return `<tr>${cells.map(cell).join("")}</tr>`;
           })
           .join("");
   return `<div class="d-table-wrap"><table class="d-table"><thead><tr>${head}</tr></thead><tbody>${body}</tbody></table></div>`;

@@ -299,6 +299,28 @@ input:focus-visible {
   text-underline-offset: 3px;
 }
 
+/* link: a real button that looks exactly like an inline text link (e.g. sign out) */
+.d-btn--link {
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  color: var(--subtle);
+  font: inherit;
+  text-decoration: underline;
+  vertical-align: baseline;
+}
+
+.d-btn--link:active {
+  transform: none;
+}
+
+.d-inline-form {
+  display: inline;
+  margin: 0;
+  padding: 0;
+}
+
 @media (hover: hover) and (pointer: fine) {
   .d-btn:hover {
     color: var(--heading);
@@ -318,6 +340,10 @@ input:focus-visible {
   .d-btn--ghost:hover {
     color: var(--accent);
     border-color: var(--accent);
+  }
+
+  .d-btn--link:hover {
+    color: var(--accent);
   }
 }
 
@@ -354,6 +380,28 @@ input:focus-visible {
   font-size: 13px;
 }
 
+/* a field (or input) and its button on one line, same height */
+.d-row {
+  display: flex;
+  align-items: end;
+  gap: 8px;
+}
+
+.d-row > .d-field {
+  flex: 1;
+  min-width: 0;
+}
+
+.d-row > .d-field + .d-field {
+  margin-top: 0;
+}
+
+.d-row > .d-input {
+  flex: 1;
+  min-width: 0;
+  width: auto;
+}
+
 .d-field + .d-field {
   margin-top: 16px;
 }
@@ -363,6 +411,11 @@ input:focus-visible {
   padding: 8px 16px;
   background: var(--surface);
   border-left: 3px solid var(--stack);
+  margin: 0 0 1.5em;
+}
+
+.d-notice:last-child {
+  margin-bottom: 0;
 }
 
 .d-notice--info {
@@ -404,6 +457,49 @@ input:focus-visible {
   color: var(--muted);
   text-align: center;
   padding: 16px;
+}
+
+/* narrow screens: each row becomes a stacked block, one `label: value` line per cell */
+@media (max-width: 600px) {
+  .d-table thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+
+  .d-table,
+  .d-table tbody,
+  .d-table tr,
+  .d-table td {
+    display: block;
+  }
+
+  .d-table tr {
+    padding: 8px 0;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .d-table td {
+    padding: 0;
+    border-bottom: 0;
+    color: var(--text);
+    overflow-wrap: anywhere;
+  }
+
+  .d-table td[data-label]:not([data-label=""])::before {
+    content: attr(data-label) ": ";
+    color: var(--subtle);
+  }
+
+  .d-table td .d-btn {
+    margin: 4px 8px 4px 0;
+  }
+
+  .d-table td .d-inline-form .d-btn {
+    margin: 0;
+  }
 }
 
 @media (max-width: 480px) {

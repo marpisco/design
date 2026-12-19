@@ -1,9 +1,9 @@
 import { describe, expect, test } from "bun:test";
-import { button, field, linkButton } from "../src/controls";
+import { button, field, inlineForm, linkButton } from "../src/controls";
 
 describe("button", () => {
   test("default", () => expect(button({ label: "Go" })).toBe('<button class="d-btn" type="button">Go</button>'));
-  for (const v of ["primary", "danger", "ghost"] as const) {
+  for (const v of ["primary", "danger", "ghost", "link"] as const) {
     test(`variant ${v}`, () => expect(button({ label: "x", variant: v })).toContain(`class="d-btn d-btn--${v}"`));
   }
   test("submit", () => expect(button({ label: "x", type: "submit" })).toContain('type="submit"'));
@@ -58,5 +58,26 @@ describe("field", () => {
     expect(out).toContain('id="f-my_field__"');
     expect(out).toContain('aria-describedby="f-my_field__-hint"');
     expect(out).toContain('name="my field&quot;é"');
+  });
+});
+
+describe("link variant", () => {
+  test("is a real submit-capable button", () => {
+    expect(button({ label: "sign out", type: "submit", variant: "link" })).toBe('<button class="d-btn d-btn--link" type="submit">sign out</button>');
+  });
+  test("linkButton supports it", () => {
+    expect(linkButton({ label: "x", href: "/", variant: "link" })).toBe('<a class="d-btn d-btn--link" href="/">x</a>');
+  });
+});
+
+describe("inlineForm", () => {
+  test("renders an inline post form", () => {
+    expect(inlineForm({ action: "/logout", html: "<b>x</b>" })).toBe('<form class="d-inline-form" action="/logout" method="post"><b>x</b></form>');
+  });
+  test("get method and escaped action", () => {
+    expect(inlineForm({ action: "/s?a=1&b=2", method: "get", html: "" })).toContain('action="/s?a=1&amp;b=2" method="get"');
+  });
+  test("unsafe action becomes #", () => {
+    expect(inlineForm({ action: "javascript:alert(1)", html: "" })).toContain('action="#"');
   });
 });

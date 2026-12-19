@@ -1,4 +1,4 @@
-import { button, escapeHtml, field, linkButton, notice, page, prompt, section, table } from "../src/index";
+import { button, escapeHtml, field, inlineForm, linkButton, notice, page, prompt, section, table } from "../src/index";
 
 const SWATCHES: [token: string, hex: string, role: string][] = [
   ["--bg", "#0b0d0c", "page"],
@@ -58,6 +58,18 @@ export function renderDemo(): string {
       `<div class="demo-row">${linkButton({ label: "default", href: "#" })}${linkButton({ label: "primary", href: "#", variant: "primary" })}${linkButton({ label: "danger", href: "#", variant: "danger" })}${linkButton({ label: "ghost", href: "#", variant: "ghost" })}${linkButton({ label: "javascript: href becomes #", href: "javascript:alert(1)" })}</div>`,
     ),
     block(
+      "nav",
+      `<nav id="demo-nav"><a href="#">files</a>  <a href="#">links</a>  <a href="#">tokens</a>  ${inlineForm({ action: "/logout", html: button({ label: "sign out", type: "submit", variant: "link" }) })}</nav>`,
+    ),
+    block(
+      "search",
+      `<form class="d-row" id="demo-search" onsubmit="return false">${field({ label: "Search", name: "q" })}${button({ label: "search", type: "submit", variant: "primary" })}</form>`,
+    ),
+    block(
+      "notice-then-field",
+      `<div id="demo-notice-field">${notice({ kind: "success", html: "Token created." })}${field({ label: "Name", name: "token-name" })}</div>`,
+    ),
+    block(
       "field",
       `<form onsubmit="return false">${field({ label: "Plain", name: "plain" })}${field({ label: "Required", name: "required", required: true })}${field({ label: "With hint", name: "hint", hint: "We never share this." })}${field({ label: "With value", name: "value", value: "marco@example.com", type: "email" })}${field({ label: "Hostile value", name: 'host"ile', value: '"><script>alert(1)</script>' })}</form>`,
     ),
@@ -68,6 +80,10 @@ export function renderDemo(): string {
     block(
       "table",
       `${table({ columns: ["name", "size", "created"], rows: [["<b>notes.txt</b>", "2 KB", '<span class="date">2026-12-18</span>'], ["image.png", "340 KB", '<span class="date">2026-12-19</span>']] })}${table({ columns: ["name", "size"], rows: [] })}${table({ columns: ["a", "b", "c"], rows: [["short"], ["1", "2", "3", "extra"]] })}${table({ columns: ["hostname", "role", "address", "last seen", "notes"], rows: [["mpisco-example-host-01", "reverse proxy and certificate manager", "192.168.1.100", "2026-12-19 10:00", "a deliberately wide row to prove scrolling"]] })}`,
+    ),
+    block(
+      "table-actions",
+      `<div id="demo-actions">${table({ columns: ["name", "size", "actions"], rows: [["notes.txt", "2 KB", `${button({ label: "copy link", variant: "ghost" })} ${button({ label: "rename" })} ${button({ label: "delete", variant: "danger" })}`], ["image.png", "340 KB", `${button({ label: "copy link", variant: "ghost" })} ${button({ label: "rename" })} ${button({ label: "delete", variant: "danger" })}`]] })}</div>`,
     ),
     block("cat card.txt", `<div class="d-card">A card is spacing only: no box, no border, no window chrome.</div>`),
   ].join("");

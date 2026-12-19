@@ -17,7 +17,7 @@ Two ways. Both give the same files.
 **Git dependency (no token):** what the marpisco sites use.
 
 ```
-bun add github:marpisco/design#v0.2.2
+bun add github:marpisco/design#v0.2.3
 ```
 
 **GitHub Packages:** GitHub Packages requires authentication even for public packages. Use a token with `read:packages` (for example in `GITHUB_TOKEN`).
@@ -39,7 +39,7 @@ bun add github:marpisco/design#v0.2.2
 Then:
 
 ```
-bun add @marpisco/design@0.2.2
+bun add @marpisco/design@0.2.3
 ```
 
 ## Helpers
@@ -54,12 +54,23 @@ bannerSvg(opts: { title: string; description: string; width?: number }): string
 prompt(opts: { user?: string; host: string; path?: string; command: string }): string
 section(opts: { command: string; html: string; id?: string }): string  // `$ command` line, then output
 terminalWindow(opts: { title: string; html: string }): string  // deprecated: same as section({ command: title, html })
-button(opts: { label: string; type?: "button" | "submit"; variant?: "primary" | "danger" | "ghost"; name?: string; value?: string }): string
-linkButton(opts: { label: string; href: string; variant?: "primary" | "danger" | "ghost" }): string
+button(opts: { label: string; type?: "button" | "submit"; variant?: "primary" | "danger" | "ghost" | "link"; name?: string; value?: string }): string
+linkButton(opts: { label: string; href: string; variant?: "primary" | "danger" | "ghost" | "link" }): string
+inlineForm(opts: { action: string; method?: "post" | "get"; html: string }): string  // inline <form class="d-inline-form">
 field(opts: { label: string; name: string; type?: string; value?: string; required?: boolean; autocomplete?: string; hint?: string }): string
 notice(opts: { kind: "info" | "error" | "success"; html: string }): string
 table(opts: { columns: string[]; rows: string[][]; empty?: string }): string
 ```
+
+Inline actions: a nav line with a POST action sits on one baseline when the action is a link-variant button inside `inlineForm`:
+
+```ts
+`<a href="/files">files</a> ${inlineForm({ action: "/logout", html: button({ label: "sign out", type: "submit", variant: "link" }) })}`
+```
+
+Put it in a `<nav>` or `<div>`, not a `<p>` (a form inside a paragraph is invalid HTML and the parser splits it out).
+
+Field and button on one line, same height: wrap them in `<div class="d-row">` (a `field()` or a bare `.d-input`, then the button). Without a hint under the field, the button aligns with the input. `notice` leaves one line of space below its own box, so the next label never touches its accent bar.
 
 Look: terminal like marcopisco.com. Prompt lines and output; no window chrome (dots, title bars, frames). Classes: `d-section`, `d-section-cmd`, `d-section-sign`.
 
