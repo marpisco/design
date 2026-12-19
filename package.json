@@ -1,0 +1,25 @@
+{
+  "name": "@marpisco/design",
+  "version": "0.1.0",
+  "description": "Shared terminal-style design for marpisco sites: tokens, base, components, HTML helpers.",
+  "type": "module",
+  "license": "GPL-3.0-only",
+  "packageManager": "bun@1.4.2",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": { "types": "./dist/index.d.ts", "import": "./dist/index.js" },
+    "./css/*": "./css/*",
+    "./dist/*": "./dist/*"
+  },
+  "scripts": {
+    "test": "bun test",
+    "typecheck": "tsc --noEmit",
+    "build": "bun run scripts/build.ts",
+    "build:check": "bun run build && git diff --exit-code -- dist demo",
+    "demo": "bun run scripts/serve.ts"
+  },
+  "devDependencies": {
+    "@types/bun": "latest",
+    "typescript": "^5.9.2"
+  }
+}
