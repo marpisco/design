@@ -16,7 +16,7 @@ Dark only, terminal look, one font. Source of truth for the tokens is `css/token
 | `--date` | `#e3b341` | dates and stars |
 | `--stack` | `#8fb8ff` | technology names and info |
 | `--danger` | `#ff7b72` | errors and destructive actions |
-| `--surface` | `#161a17` | cards, tooltips, inputs, windows |
+| `--surface` | `#161a17` | inputs, notices, tooltips |
 | `--border` | `#2f3630` | borders |
 
 ## Typography
@@ -41,7 +41,11 @@ Focus ring: dashed `--accent` outline with a 3 px offset (`--focus-ring`, `--foc
 
 Text meets WCAG AA (4.5:1) on `--bg` and `--surface` for every token except `--muted`. Measured ratios on `--bg`: text 12.5, heading 17.4, subtle 7.5, accent 12.7, accent-hover 15.6, date 10.0, stack 9.7, danger 7.7. On `--surface` all are at least 6.9 except `--muted` (3.6). The tokens test enforces the 4.5 floor.
 
-`--muted` is about 3.98:1 on `--bg` and fails AA for body text. Use it only for text that repeats information shown elsewhere, decoration, and 14 px+ secondary labels that never carry the only copy of something. Changing it would alter the website, so v0.1.0 keeps it; a replacement is a candidate for v0.2.
+`--muted` is about 3.98:1 on `--bg` and fails AA for body text. Use it only for text that repeats information shown elsewhere, decoration, and 14 px+ secondary labels that never carry the only copy of something. Changing it would alter the website, so v0.1.0 keeps it; a replacement is still a candidate.
+
+## Terminal rule
+
+Terminal like marcopisco.com: prompt lines and output; never window chrome (dots, title bars, frames). A block is a green `$ command` line followed by plain output (`section`). Cards are spacing only. Surfaces and borders belong to inputs, tables, notices and tooltips, not to content blocks.
 
 ## Voice
 
@@ -51,12 +55,13 @@ Short, lowercase prompt style (`$ whoami`), English, no exclamation marks. Error
 
 - `page`: full HTML document with the shared CSS.
 - `prompt`: the `user@host:path$ command` line, for headers and section titles.
-- `terminalWindow`: a titled window around related content.
-- `button` / `linkButton`: actions (`primary`, `danger`, `ghost`); links for navigation.
+- `section`: a `$ command` line followed by its output, like the website sections.
+- `terminalWindow`: deprecated alias of `section` (no chrome).
+- `button` / `linkButton`: actions (`primary`, `danger`, `ghost`); links for navigation. Ghost is `--subtle` text, underlined, with a `--border` outline (7.5:1 on `--bg`), accent on hover.
 - `field`: label, input and optional hint, correctly linked.
 - `notice`: info, success or error message (errors use `role="alert"`).
 - `table`: tabular data with an empty state.
-- `bannerSvg`: repo banner (terminal-window header) as an SVG.
+- `bannerSvg`: repo banner as an SVG: flat background, `$ title` and `# description`.
 - `escapeHtml`: escape text for HTML.
 
 `href` values passed to `linkButton` are filtered, but arguments named `html` and `head` are inserted raw and must be trusted.

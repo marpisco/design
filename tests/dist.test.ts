@@ -5,7 +5,7 @@ import { renderDemo } from "../scripts/demo";
 
 const css = readFileSync("dist/design.css", "utf8");
 const tokens = readFileSync("css/tokens.css", "utf8");
-const names = ["escapeHtml", "page", "prompt", "terminalWindow", "button", "linkButton", "field", "notice", "table", "bannerSvg", "DESIGN_VERSION"];
+const names = ["escapeHtml", "page", "prompt", "section", "terminalWindow", "button", "linkButton", "field", "notice", "table", "bannerSvg", "DESIGN_VERSION"];
 
 describe("dist/design.css", () => {
   test("contains every token", () => {
@@ -46,7 +46,7 @@ describe("demo", () => {
     expect(demo).toContain("&lt;script&gt;");
   });
   test("shows every variant", () => {
-    for (const c of ["d-notice--info", "d-notice--error", "d-notice--success", "d-btn--primary", "d-btn--danger", "d-btn--ghost", "d-empty", "d-card", "d-window", "d-prompt", "d-field"]) {
+    for (const c of ["d-notice--info", "d-notice--error", "d-notice--success", "d-btn--primary", "d-btn--danger", "d-btn--ghost", "d-empty", "d-card", "d-section", "d-prompt", "d-field"]) {
       expect(demo, c).toContain(c);
     }
     expect(demo).toContain("<td>");

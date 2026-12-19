@@ -5,7 +5,7 @@ function escapeHtml(text) {
 // package.json
 var package_default = {
   name: "@marpisco/design",
-  version: "0.1.1",
+  version: "0.2.0",
   description: "Shared terminal-style design for marpisco sites: tokens, base, components, HTML helpers.",
   type: "module",
   license: "GPL-3.0-only",
@@ -46,9 +46,14 @@ function prompt(opts) {
   const path = escapeHtml(opts.path ?? "~");
   return `<p class="d-prompt"><span class="d-prompt-id">${id}</span><span class="d-prompt-sep">:</span><span class="d-prompt-path">${path}</span><span class="d-prompt-sign">$</span> <span class="d-prompt-cmd">${escapeHtml(opts.command)}</span></p>`;
 }
+// src/section.ts
+function section(opts) {
+  const id = opts.id === undefined ? "" : ` id="${escapeHtml(opts.id)}"`;
+  return `<section${id} class="d-section"><div class="d-section-cmd"><span class="d-section-sign">$</span> ${escapeHtml(opts.command)}</div>${opts.html}</section>`;
+}
 // src/window.ts
 function terminalWindow(opts) {
-  return `<section class="d-window"><header class="d-window-bar"><span class="d-window-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="d-window-title">${escapeHtml(opts.title)}</span></header><div class="d-window-body">${opts.html}</div></section>`;
+  return section({ command: opts.title, html: opts.html });
 }
 // src/controls.ts
 var SAFE_HREF = /^(\/|#|\?|\.\/|\.\.\/|https?:\/\/|mailto:)/;
@@ -95,9 +100,6 @@ function table(opts) {
 // src/banner.ts
 var COLOR = {
   bg: "#0b0d0c",
-  surface: "#161a17",
-  border: "#2f3630",
-  muted: "#6b736b",
   subtle: "#9aa39a",
   heading: "#f0f3f0",
   accent: "#7ee787",
@@ -111,12 +113,6 @@ function bannerSvg(opts) {
   const description = escapeHtml(opts.description);
   return `<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${HEIGHT}" viewBox="0 0 ${w} ${HEIGHT}" role="img" aria-label="${title}: ${description}">
 <rect width="${w}" height="${HEIGHT}" fill="${COLOR.bg}"/>
-<rect x="16.5" y="16.5" width="${w - 33}" height="${HEIGHT - 33}" rx="8" fill="${COLOR.surface}" stroke="${COLOR.border}"/>
-<path d="M17 52.5H${w - 17}" stroke="${COLOR.border}"/>
-<circle cx="40" cy="34" r="6" fill="${COLOR.muted}"/>
-<circle cx="62" cy="34" r="6" fill="${COLOR.muted}"/>
-<circle cx="84" cy="34" r="6" fill="${COLOR.muted}"/>
-<text x="${w / 2}" y="39" text-anchor="middle" font-family="${FONT}" font-size="14" fill="${COLOR.subtle}">marpisco/${title}</text>
 <text x="40" y="112" font-family="${FONT}" font-size="46" font-weight="700" fill="${COLOR.heading}"><tspan fill="${COLOR.accent}">$ </tspan>${title}</text>
 <text x="40" y="160" font-family="${FONT}" font-size="20" fill="${COLOR.subtle}"><tspan fill="${COLOR.stack}"># </tspan>${description}</text>
 </svg>
@@ -132,6 +128,7 @@ export {
   notice,
   page,
   prompt,
+  section,
   table,
   terminalWindow
 };

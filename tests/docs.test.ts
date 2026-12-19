@@ -15,8 +15,13 @@ describe("DESIGN.md", () => {
   });
 });
 
+describe("terminal rule", () => {
+  test("DESIGN.md forbids window chrome", () => expect(design).toContain("never window chrome (dots, title bars, frames)"));
+  test("README marks terminalWindow deprecated", () => expect(readme).toMatch(/terminalWindow[^\n]*deprecated|deprecated[^\n]*terminalWindow/i));
+});
+
 describe("README.md", () => {
   test("mentions install string, design:copy, public/_design/ and GPL-3.0", () => {
-    for (const s of ["github:marpisco/design#v0.1.1", "design:copy", "public/_design/", "GPL-3.0"]) expect(readme).toContain(s);
+    for (const s of ["github:marpisco/design#v0.2.0", "design:copy", "public/_design/", "GPL-3.0"]) expect(readme).toContain(s);
   });
 });

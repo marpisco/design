@@ -5,7 +5,7 @@ export interface BannerOptions {
     width?: number;
 }
 /**
- * Terminal-window banner as a self-contained SVG. GitHub serves README SVGs as images,
+ * Banner as a self-contained SVG. GitHub serves README SVGs as images,
  * so web fonts cannot load: the font stack falls back to system monospace.
  */
 export declare function bannerSvg(opts: BannerOptions): string;

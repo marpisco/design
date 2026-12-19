@@ -45,6 +45,15 @@ describe("bannerSvg", () => {
     expect(used.length).toBeGreaterThan(0);
     for (const c of used) expect(tokenHex.has(c)).toBe(true);
   });
+  test("has no window chrome: no dots, bar or border", () => {
+    const svg = bannerSvg({ title: "t", description: "d" });
+    expect(svg).not.toContain("<circle");
+    expect(svg).not.toContain("stroke");
+    expect(svg).not.toContain("<path");
+    expect(svg).not.toContain("rx=");
+    expect(svg).toContain("$ </tspan>t");
+    expect(svg).toContain("# </tspan>d");
+  });
   test("is self-contained and small", () => {
     const svg = bannerSvg({ title: "t", description: "d" });
     expect(svg.replace("http://www.w3.org/2000/svg", "")).not.toContain("http");

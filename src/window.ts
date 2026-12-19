@@ -1,4 +1,4 @@
-import { escapeHtml } from "./escape";
+import { section } from "./section";
 
 export interface TerminalWindowOptions {
   title: string;
@@ -6,6 +6,7 @@ export interface TerminalWindowOptions {
   html: string;
 }
 
+/** @deprecated Use `section({ command, html })`. Renders exactly like it: the package has no window chrome. */
 export function terminalWindow(opts: TerminalWindowOptions): string {
-  return `<section class="d-window"><header class="d-window-bar"><span class="d-window-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="d-window-title">${escapeHtml(opts.title)}</span></header><div class="d-window-body">${opts.html}</div></section>`;
+  return section({ command: opts.title, html: opts.html });
 }

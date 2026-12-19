@@ -1,6 +1,6 @@
 import { describe, expect, test } from "bun:test";
 import { readFileSync } from "node:fs";
-import { button, field, linkButton, notice, page, prompt, table, terminalWindow } from "../src/index";
+import { button, field, linkButton, notice, page, prompt, section, table, terminalWindow } from "../src/index";
 
 const css = readFileSync("css/components.css", "utf8");
 const variants = [undefined, "primary", "danger", "ghost"] as const;
@@ -10,6 +10,7 @@ const html = [
   prompt({ user: "u", host: "h", command: "c" }),
   prompt({ host: "h", command: "c" }),
   terminalWindow({ title: "t", html: "" }),
+  section({ command: "c", html: "" }),
   ...variants.map((variant) => button({ label: "x", variant })),
   ...variants.map((variant) => linkButton({ label: "x", href: "/", variant })),
   field({ label: "l", name: "n", type: "email", value: "v", required: true, autocomplete: "a", hint: "h" }),
@@ -28,6 +29,10 @@ describe("components.css", () => {
     for (const c of used) expect(css, `.${c}`).toContain(`.${c}`);
   });
   test("has .d-card", () => expect(css).toContain(".d-card"));
+  test("card is plain: no border or background", () => {
+    const rule = css.match(/\.d-card\s*\{([^}]*)\}/)![1]!;
+    expect(rule).not.toMatch(/border|background/);
+  });
   test("respects reduced motion", () => expect(css).toContain("prefers-reduced-motion"));
   test("no transition: all, no ease-in, no hex", () => {
     expect(css).not.toMatch(/transition:\s*all/);

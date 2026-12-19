@@ -5,7 +5,7 @@ Shared terminal-style design for marpisco sites: tokens, base rules, components,
 ## Install
 
 ```
-bun add @marpisco/design@github:marpisco/design#v0.1.1
+bun add @marpisco/design@github:marpisco/design#v0.2.0
 ```
 
 ## Helpers
@@ -18,13 +18,16 @@ DESIGN_VERSION: string
 page(opts: { title: string; html: string; description?: string; head?: string; cssHref?: string; lang?: string }): string
 bannerSvg(opts: { title: string; description: string; width?: number }): string
 prompt(opts: { user?: string; host: string; path?: string; command: string }): string
-terminalWindow(opts: { title: string; html: string }): string
+section(opts: { command: string; html: string; id?: string }): string  // `$ command` line, then output
+terminalWindow(opts: { title: string; html: string }): string  // deprecated: same as section({ command: title, html })
 button(opts: { label: string; type?: "button" | "submit"; variant?: "primary" | "danger" | "ghost"; name?: string; value?: string }): string
 linkButton(opts: { label: string; href: string; variant?: "primary" | "danger" | "ghost" }): string
 field(opts: { label: string; name: string; type?: string; value?: string; required?: boolean; autocomplete?: string; hint?: string }): string
 notice(opts: { kind: "info" | "error" | "success"; html: string }): string
 table(opts: { columns: string[]; rows: string[][]; empty?: string }): string
 ```
+
+Look: terminal like marcopisco.com. Prompt lines and output; no window chrome (dots, title bars, frames). Classes: `d-section`, `d-section-cmd`, `d-section-sign`.
 
 `page()` links `/_design/${DESIGN_VERSION}/design.css` by default.
 
