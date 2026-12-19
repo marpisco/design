@@ -5,14 +5,31 @@ function escapeHtml(text) {
 // package.json
 var package_default = {
   name: "@marpisco/design",
-  version: "0.2.0",
+  version: "0.2.1",
   description: "Shared terminal-style design for marpisco sites: tokens, base, components, HTML helpers.",
   type: "module",
   license: "GPL-3.0-only",
+  repository: {
+    type: "git",
+    url: "git+https://github.com/marpisco/design.git"
+  },
+  publishConfig: {
+    registry: "https://npm.pkg.github.com"
+  },
   packageManager: "bun@1.4.2",
   types: "./dist/index.d.ts",
+  files: [
+    "dist",
+    "css",
+    "README.md",
+    "DESIGN.md",
+    "LICENSE"
+  ],
   exports: {
-    ".": { types: "./dist/index.d.ts", import: "./dist/index.js" },
+    ".": {
+      types: "./dist/index.d.ts",
+      import: "./dist/index.js"
+    },
     "./css/*": "./css/*",
     "./dist/*": "./dist/*"
   },

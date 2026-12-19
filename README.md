@@ -4,8 +4,34 @@ Shared terminal-style design for marpisco sites: tokens, base rules, components,
 
 ## Install
 
+Two ways. Both give the same files.
+
+**Git dependency (no token):** what the marpisco sites use.
+
 ```
-bun add @marpisco/design@github:marpisco/design#v0.2.0
+bun add github:marpisco/design#v0.2.1
+```
+
+**GitHub Packages:** GitHub Packages requires authentication even for public packages. Use a token with `read:packages` (for example in `GITHUB_TOKEN`).
+
+`.npmrc` (npm, pnpm, Yarn):
+
+```
+@marpisco:registry=https://npm.pkg.github.com
+//npm.pkg.github.com/:_authToken=${GITHUB_TOKEN}
+```
+
+`bunfig.toml` (Bun):
+
+```toml
+[install.scopes]
+"@marpisco" = { url = "https://npm.pkg.github.com", token = "$GITHUB_TOKEN" }
+```
+
+Then:
+
+```
+bun add @marpisco/design@0.2.1
 ```
 
 ## Helpers
@@ -43,11 +69,13 @@ Serve the CSS and fonts as static assets. Add `"design:copy": "bun scripts/copy-
 @import '@marpisco/design/css/base.css';
 ```
 
-## Release
+## Releasing
 
 1. `bun test && bun run typecheck`
-2. `bun run build` and `bun run build:check` (dist and demo must be committed and in sync)
-3. bump `version` in `package.json`, rebuild, commit, tag `vX.Y.Z`
+2. bump `version` in `package.json`, then `bun run build` and `bun run build:check` (dist and demo must be committed and in sync)
+3. commit, tag `vX.Y.Z`, push the commit and the tag
+
+Pushing the tag runs `.github/workflows/publish.yml`: tests, `build:check`, a check that `package.json` matches the tag, then `npm publish` to GitHub Packages with the built-in `GITHUB_TOKEN`. It can also be run by hand (`workflow_dispatch`) with a tag input.
 
 ## Licence
 
