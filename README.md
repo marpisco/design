@@ -1,6 +1,14 @@
+![design](.github/banner.svg)
+
 # @marpisco/design
 
 Shared terminal-style design for marpisco sites: tokens, base rules, components, a self-hosted font and small HTML helpers. Rules are in [DESIGN.md](DESIGN.md); `demo/index.html` shows every helper and state.
+
+[![CI](https://github.com/marpisco/design/actions/workflows/ci.yml/badge.svg)](https://github.com/marpisco/design/actions/workflows/ci.yml)
+[![Publish](https://github.com/marpisco/design/actions/workflows/publish.yml/badge.svg)](https://github.com/marpisco/design/actions/workflows/publish.yml)
+[![License: GPL-3.0](https://img.shields.io/github/license/marpisco/design)](LICENSE)
+[![Release](https://img.shields.io/github/v/release/marpisco/design)](https://github.com/marpisco/design/releases)
+[![GitHub Packages](https://img.shields.io/badge/GitHub%20Packages-%40marpisco%2Fdesign-blue?logo=github)](https://github.com/marpisco/design/pkgs/npm/design)
 
 ## Install
 
@@ -76,6 +84,22 @@ Serve the CSS and fonts as static assets. Add `"design:copy": "bun scripts/copy-
 3. commit, tag `vX.Y.Z`, push the commit and the tag
 
 Pushing the tag runs `.github/workflows/publish.yml`: tests, `build:check`, a check that `package.json` matches the tag, then `npm publish` to GitHub Packages with the built-in `GITHUB_TOKEN`. It can also be run by hand (`workflow_dispatch`) with a tag input.
+
+## Development
+
+```
+bun install
+bun run typecheck
+bun test
+bun run build:check
+bun run demo
+```
+
+See [CONTRIBUTING.md](CONTRIBUTING.md). Agents: [CLAUDE.md](CLAUDE.md).
+
+## Security
+
+See [SECURITY.md](SECURITY.md).
 
 ## Licence
 
