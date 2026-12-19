@@ -5,7 +5,7 @@ function escapeHtml(text) {
 // package.json
 var package_default = {
   name: "@marpisco/design",
-  version: "0.2.4",
+  version: "0.2.5",
   description: "Shared terminal-style design for marpisco sites: tokens, base, components, HTML helpers.",
   type: "module",
   license: "GPL-3.0-only",
@@ -41,8 +41,8 @@ var package_default = {
     demo: "bun run scripts/serve.ts"
   },
   devDependencies: {
-    "@types/bun": "latest",
-    typescript: "^5.9.2"
+    "@types/bun": "^1.5.0",
+    typescript: "^7.1.2"
   }
 };
 
