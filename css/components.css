@@ -194,8 +194,70 @@
   width: auto;
 }
 
-.d-field + .d-field {
+.d-field + .d-field,
+.d-field + .d-check,
+.d-check + .d-field {
   margin-top: 16px;
+}
+
+/* checkbox or radio with its label on one line */
+.d-check {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--text);
+}
+
+.d-check + .d-check {
+  margin-top: 8px;
+}
+
+.d-check input {
+  margin: 0;
+  accent-color: var(--accent);
+}
+
+/* a button that follows a field, input, checkbox or textarea gets one line of space above it */
+:is(.d-field, .d-input, .d-check, textarea, select) + .d-btn:not(.d-btn--link) {
+  margin-top: 1em;
+}
+
+/* inside a row the button lines up with the field instead */
+.d-row > .d-btn:not(.d-btn--link) {
+  margin-top: 0;
+}
+
+/* details: a collapsed summary line that opens to the full text */
+.d-details {
+  color: var(--text);
+  overflow-wrap: anywhere;
+}
+
+.d-details > summary {
+  color: var(--subtle);
+  cursor: pointer;
+  list-style: none;
+}
+
+.d-details > summary::-webkit-details-marker {
+  display: none;
+}
+
+.d-details > summary::before {
+  content: "▸ ";
+}
+
+.d-details[open] > summary::before {
+  content: "▾ ";
+}
+
+.d-details > summary:focus-visible {
+  outline: var(--focus-ring);
+  outline-offset: var(--focus-offset);
+}
+
+.d-details[open] > summary {
+  margin-bottom: 4px;
 }
 
 /* notices */

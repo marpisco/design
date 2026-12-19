@@ -74,6 +74,14 @@ export function renderDemo(): string {
       `<form onsubmit="return false">${field({ label: "Plain", name: "plain" })}${field({ label: "Required", name: "required", required: true })}${field({ label: "With hint", name: "hint", hint: "We never share this." })}${field({ label: "With value", name: "value", value: "marco@example.com", type: "email" })}${field({ label: "Hostile value", name: 'host"ile', value: '"><script>alert(1)</script>' })}</form>`,
     ),
     block(
+      "form-buttons",
+      `<form onsubmit="return false" id="demo-form-buttons">${field({ label: "Email", name: "fb-email" })}<label class="d-check"><input type="checkbox" name="fb-admin"> admin</label>${button({ label: "create user", type: "submit", variant: "primary" })}</form>`,
+    ),
+    block(
+      "details",
+      `<details class="d-details" id="demo-details"><summary>Chrome 143 · Windows</summary>Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/143.0.0.0 Safari/537.36 Edg/143.0.0.0</details>`,
+    ),
+    block(
       "notice",
       `${notice({ kind: "info", html: "Info: a short neutral message." })}${notice({ kind: "success", html: "Success: it worked." })}${notice({ kind: "error", html: "Error: it failed. Try again, or check the logs." })}`,
     ),

@@ -61,6 +61,32 @@ describe("components.css", () => {
     expect(rule).toMatch(/align-items:\s*end/);
     expect(rule).toContain("gap: 8px");
   });
+  test("a button after a field, checkbox or textarea gets one line above it, but not inside a row or as a link", () => {
+    const rule = css.match(/:is\(([^)]*)\)\s*\+\s*\.d-btn:not\(\.d-btn--link\)\s*\{([^}]*)\}/)!;
+    expect(rule).not.toBeNull();
+    for (const s of [".d-field", ".d-input", ".d-check", "textarea"]) expect(rule[1]).toContain(s);
+    expect(rule[2]).toMatch(/margin-top:\s*1em/);
+    const row = css.match(/\.d-row\s*>\s*\.d-btn:not\(\.d-btn--link\)\s*\{([^}]*)\}/)!;
+    expect(row[1]).toMatch(/margin-top:\s*0/);
+    expect(css.indexOf(".d-row > .d-btn:not")).toBeGreaterThan(css.indexOf("+ .d-btn:not"));
+  });
+  test("checkbox field is one line with its label and spaced like other fields", () => {
+    const rule = css.match(/\.d-check\s*\{([^}]*)\}/)![1]!;
+    expect(rule).toContain("display: flex");
+    expect(rule).toContain("gap: 8px");
+    expect(css).toMatch(/\.d-field \+ \.d-check[^{]*\{[^}]*margin-top:\s*16px/);
+  });
+  test("details: subtle summary with a marker, wrapping text in --text, focus ring", () => {
+    const base = css.match(/\.d-details\s*\{([^}]*)\}/)![1]!;
+    expect(base).toContain("var(--text)");
+    expect(base).toContain("overflow-wrap: anywhere");
+    const summary = css.match(/\.d-details > summary\s*\{([^}]*)\}/)![1]!;
+    expect(summary).toContain("var(--subtle)");
+    expect(summary).toContain("cursor: pointer");
+    expect(css).toContain('content: "▸ "');
+    expect(css).toMatch(/\.d-details\[open\] > summary::before\s*\{[^}]*"▾ "/);
+    expect(css).toMatch(/\.d-details > summary:focus-visible\s*\{[^}]*var\(--focus-ring\)/);
+  });
   test("tables stack into labelled rows at 600px and below", () => {
     const m = css.match(/@media \(max-width: 600px\)\s*\{([\s\S]*?)\n\}/)!;
     expect(m).not.toBeNull();
