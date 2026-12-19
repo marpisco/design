@@ -170,6 +170,10 @@
   font-size: 13px;
 }
 
+.d-field + .d-field {
+  margin-top: 16px;
+}
+
 /* notices */
 .d-notice {
   padding: 8px 16px;

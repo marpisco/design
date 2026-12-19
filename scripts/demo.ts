@@ -21,6 +21,7 @@ const DEMO_STYLE = `<style>
 .demo-swatch{display:flex;flex-direction:column;gap:4px;font-size:13px}
 .demo-chip{height:40px;border:1px solid var(--border)}
 .demo-type p{margin:0}
+.d-table + .d-table{margin-top:24px}
 .demo-banner{max-width:100%;height:auto;display:block}
 </style>`;
 
