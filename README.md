@@ -42,6 +42,71 @@ Then:
 bun add @marpisco/design@0.2.5
 ```
 
+## Restyle / make it yours
+
+Every colour, the font and the motion are CSS custom properties on `:root` in `css/tokens.css`. The base rules and
+components only read them, so changing a token restyles every page.
+
+| Token | Default | Used for |
+| --- | --- | --- |
+| `--bg` | `#0b0d0c` | page background |
+| `--text` | `#c9d1c9` | body text |
+| `--heading` | `#f0f3f0` | headings and emphasised text |
+| `--muted` | `#6b736b` | decoration and repeated secondary text (below AA contrast, never for the only copy of something) |
+| `--subtle` | `#9aa39a` | secondary text, labels, hints, hover borders |
+| `--accent` | `#7ee787` | links, prompts, primary buttons, focus ring |
+| `--accent-hover` | `#b6f5bd` | the accent while hovered |
+| `--date` | `#e3b341` | dates and stars |
+| `--stack` | `#8fb8ff` | technology names and info notices |
+| `--danger` | `#ff7b72` | errors and destructive buttons |
+| `--surface` | `#161a17` | raised areas: inputs, notices, table rows |
+| `--border` | `#2f3630` | lines and outlines |
+| `--font-mono` | JetBrains Mono, then system monospace | the only font |
+| `--ease-out` | `cubic-bezier(0.23, 1, 0.32, 1)` | the easing of every transition |
+| `--focus-ring` | `1px dashed var(--accent)` | the keyboard focus outline |
+| `--focus-offset` | `3px` | the gap between an element and its focus ring |
+
+Keep text tokens at 4.5:1 contrast or better on `--bg` and `--surface` (see `DESIGN.md`), and keep the terminal look:
+prompt lines and output, no window chrome.
+
+Two ways to restyle.
+
+**(a) A theme file in your app.** Load an optional `theme.css` after the design CSS and override the tokens you want.
+Nothing else changes, and you keep upgrading `@marpisco/design` normally.
+
+```css
+/* theme.css, linked after design.css */
+:root {
+  --bg: #101418;
+  --accent: #ffb86c;
+  --accent-hover: #ffd9a8;
+  --font-mono: 'Iosevka', ui-monospace, monospace;
+}
+```
+
+With the helpers, add the file through the `head` option of `page()`:
+`page({ title, html, head: '<link rel="stylesheet" href="/theme.css">' })`. On the website, import it after the
+`@marpisco/design` imports. The `marpisco` Workers (`auth`, `ss`) serve an optional `public/theme.css` for this.
+
+**(b) Fork this repository.** Change the tokens, rules or components in your fork, run `bun run build`, commit
+`dist/` and `demo/` (they are committed on purpose), tag a release, and point the app's dependency at the fork. The
+import name `@marpisco/design` stays the same, so no code changes.
+
+Git dependency, in the app's `package.json`:
+
+```diff
+-"@marpisco/design": "github:marpisco/design#v0.2.5"
++"@marpisco/design": "github:YOUR-USER/design#v0.2.5"
+```
+
+GitHub Packages: change `name` in your fork's `package.json` to `@YOUR-USER/design` (GitHub Packages scopes must match
+the owner), let `publish.yml` publish a release tag, then alias it in the app so imports stay the same. The `.npmrc` or
+`bunfig.toml` scope also becomes `@YOUR-USER`.
+
+```diff
+-"@marpisco/design": "0.2.5"
++"@marpisco/design": "npm:@YOUR-USER/design@0.2.5"
+```
 ## Helpers
 
 All return strings. Text arguments are escaped; arguments named `html` and `head` are raw (trusted).
