@@ -106,15 +106,15 @@ var COLOR = {
   stack: "#8fb8ff"
 };
 var FONT = "'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace";
-var HEIGHT = 220;
+var HEIGHT = 150;
 function bannerSvg(opts) {
   const w = opts.width ?? 1200;
   const title = escapeHtml(opts.title);
   const description = escapeHtml(opts.description);
   return `<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${HEIGHT}" viewBox="0 0 ${w} ${HEIGHT}" role="img" aria-label="${title}: ${description}">
 <rect width="${w}" height="${HEIGHT}" fill="${COLOR.bg}"/>
-<text x="40" y="112" font-family="${FONT}" font-size="46" font-weight="700" fill="${COLOR.heading}"><tspan fill="${COLOR.accent}">$ </tspan>${title}</text>
-<text x="40" y="160" font-family="${FONT}" font-size="20" fill="${COLOR.subtle}"><tspan fill="${COLOR.stack}"># </tspan>${description}</text>
+<text x="0" y="64" font-family="${FONT}" font-size="46" font-weight="700" fill="${COLOR.heading}"><tspan fill="${COLOR.accent}">$ </tspan>${title}</text>
+<text x="0" y="112" font-family="${FONT}" font-size="20" fill="${COLOR.subtle}"><tspan fill="${COLOR.stack}"># </tspan>${description}</text>
 </svg>
 `;
 }

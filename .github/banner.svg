@@ -1,5 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="220" viewBox="0 0 1200 220" role="img" aria-label="design: Shared terminal-style look for marpisco sites: tokens, components, HTML helpers.">
-<rect width="1200" height="220" fill="#0b0d0c"/>
-<text x="40" y="112" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="46" font-weight="700" fill="#f0f3f0"><tspan fill="#7ee787">$ </tspan>design</text>
-<text x="40" y="160" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="20" fill="#9aa39a"><tspan fill="#8fb8ff"># </tspan>Shared terminal-style look for marpisco sites: tokens, components, HTML helpers.</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="150" viewBox="0 0 1200 150" role="img" aria-label="design: Shared terminal-style look for marpisco sites: tokens, components, HTML helpers.">
+<rect width="1200" height="150" fill="#0b0d0c"/>
+<text x="0" y="64" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="46" font-weight="700" fill="#f0f3f0"><tspan fill="#7ee787">$ </tspan>design</text>
+<text x="0" y="112" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="20" fill="#9aa39a"><tspan fill="#8fb8ff"># </tspan>Shared terminal-style look for marpisco sites: tokens, components, HTML helpers.</text>
 </svg>

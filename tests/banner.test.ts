@@ -54,6 +54,13 @@ describe("bannerSvg", () => {
     expect(svg).toContain("$ </tspan>t");
     expect(svg).toContain("# </tspan>d");
   });
+  test("text starts at x=0 with nothing drawn left of it", () => {
+    const svg = bannerSvg({ title: "t", description: "d" });
+    const xs = [...svg.matchAll(/<text[^>]*\sx="([\d.]+)"/g)].map((m) => Number(m[1]));
+    expect(xs.length).toBe(2);
+    for (const x of xs) expect(x).toBe(0);
+    expect(svg).not.toMatch(/<(circle|path|line)/);
+  });
   test("is self-contained and small", () => {
     const svg = bannerSvg({ title: "t", description: "d" });
     expect(svg.replace("http://www.w3.org/2000/svg", "")).not.toContain("http");

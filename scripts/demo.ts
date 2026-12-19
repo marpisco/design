@@ -38,7 +38,7 @@ function swatches(): string {
 export function renderDemo(): string {
   const body = [
     `<div class="d-section-cmd"><span class="d-section-sign">$</span> whoami</div><h1>@marpisco/design</h1><p class="muted">Press Tab to see the keyboard focus ring on every control.</p>`,
-    block("cat banner.svg", `<img class="demo-banner" src="../.github/banner.svg" width="1200" height="220" alt="Banner: design, shared look for marpisco sites">`),
+    block("cat banner.svg", `<img class="demo-banner" src="../.github/banner.svg" width="1200" height="150" alt="Banner: design, shared look for marpisco sites">`),
     block("colors", swatches()),
     block(
       "type",
